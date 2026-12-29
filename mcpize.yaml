@@ -1,0 +1,15 @@
+version: 1
+name: ucp-readiness-mcp
+description: AL Score (0-100) readiness check for AI shopping agents — UCP profile (/.well-known/ucp), Product/Offer JSON-LD, product feed, AI crawler access.
+runtime: python
+entry: src/ucp_readiness_mcp/server.py
+
+build:
+  install: uv sync --no-dev
+
+startCommand:
+  type: http
+  command: .venv/bin/python -m ucp_readiness_mcp.server
+
+configSchema:
+  source: code
