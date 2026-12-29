@@ -17,6 +17,7 @@ jobs:
         run: |
           tar -xzf ucp-mcp-src.tar.gz -C .
           rm -f ucp-mcp-src.tar.gz
+          rm -f .github/workflows/ci.yml
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
@@ -24,3 +25,4 @@ jobs:
           git add -A
           git commit -m "chore: import UCP readiness MCP server v1.0.0 source"
           git push
+
