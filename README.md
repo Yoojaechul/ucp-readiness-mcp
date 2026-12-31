@@ -10,6 +10,8 @@ Protocol), **WebMCP**, and the ARC / shopping agents that read structured produc
 before they recommend or buy anything.
 
 > Status: v1.0.0 · free tier + Pro plan · hosted on MCPize (free tier) · MIT license.
+>
+> [![MCPize](https://img.shields.io/badge/MCPize-ucp--readiness--mcp-7c3aed)](https://mcpize.com/mcp/ucp-readiness-mcp) [![Live](https://img.shields.io/badge/live-ucp--readiness--mcp.mcpize.run-22c55e)](https://ucp-readiness-mcp.mcpize.run/health)
 
 ---
 
@@ -44,18 +46,23 @@ Product node. A homepage scan still scores the UCP profile, feed and crawler acc
 
 ### Hosted (MCPize)
 
-After the server is published on MCPize, connect the gateway URL shown on the
-MCPize listing, for example:
+Live listing: <https://mcpize.com/mcp/ucp-readiness-mcp> — start free (50 calls/month)
+or subscribe to Pro ($9/month, 1,000 calls/month). After signing in to MCPize you get an
+API key; pass it as a Bearer token to the gateway endpoint:
 
 ```json
 {
   "mcpServers": {
     "ucp-readiness": {
-      "url": "https://<your-slug>.mcpize.run/mcp"
+      "type": "http",
+      "url": "https://ucp-readiness-mcp.mcpize.run",
+      "headers": { "Authorization": "Bearer YOUR_MCPIZE_API_KEY" }
     }
   }
 }
 ```
+
+Health check: <https://ucp-readiness-mcp.mcpize.run/health>
 
 ### Local — stdio via uv (no install needed)
 
